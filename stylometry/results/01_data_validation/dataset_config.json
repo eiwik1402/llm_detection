@@ -1,0 +1,115 @@
+{
+ "config": {
+  "REPO": "trieunh/vietnamese.human.ai.news.sets",
+  "SEED": 42,
+  "NEAR_DUP_NGRAM": 5,
+  "NEAR_DUP_THR": 0.8,
+  "NEAR_DUP_WITHIN_TRAIN": true,
+  "DROP_NEAR_DUP": true,
+  "COUNT_GEN_TOKENS": true,
+  "GEN_TOKENIZER": {
+   "train": "sail/Sailor2-8B-Chat",
+   "validation": "sail/Sailor2-8B-Chat",
+   "test": "google/gemma-3-12b-it"
+  },
+  "TRUNC_MARGIN": 5,
+  "LOOP_SENT_REPEAT": 3,
+  "LOOP_REP8": 0.2,
+  "NONVI_EN_RATIO": 0.08,
+  "DROP_DEGENERATE": false,
+  "N_TRAIN_PAIRS": null,
+  "N_VAL_PAIRS": 5000,
+  "MAX_TOKENS": 300,
+  "MIN_TOKENS": 80,
+  "CUT_AT_SENT": true,
+  "MAX_LEN_GAP": 0.15,
+  "SHORTCUT_AUC": 0.6,
+  "WORK_DIR": "/kaggle/working"
+ },
+ "make_pairs_stats": {
+  "tr": {
+   "input": 39886,
+   "meta_lines_ai": 44751,
+   "removed_chars_ai": 117722,
+   "texts_with_removed_chars_ai": 25209,
+   "trimmed_start_human": 29386,
+   "trimmed_start_ai": 29620,
+   "kept": 38337,
+   "skip_no_sentence_cut": 1543,
+   "removed_chars_human": 217,
+   "texts_with_removed_chars_human": 80,
+   "skip_prompt_not_prefix": 6,
+   "mean_abs_len_gap": 11.49
+  },
+  "va": {
+   "input": 5000,
+   "meta_lines_ai": 5646,
+   "removed_chars_ai": 15514,
+   "texts_with_removed_chars_ai": 3197,
+   "trimmed_start_human": 3726,
+   "trimmed_start_ai": 3765,
+   "kept": 4831,
+   "skip_no_sentence_cut": 168,
+   "removed_chars_human": 21,
+   "texts_with_removed_chars_human": 16,
+   "meta_lines_human": 1,
+   "skip_prompt_not_prefix": 1,
+   "mean_abs_len_gap": 11.5
+  },
+  "te": {
+   "input": 6515,
+   "meta_lines_ai": 8839,
+   "removed_chars_ai": 14354,
+   "texts_with_removed_chars_ai": 5018,
+   "trimmed_start_human": 4684,
+   "trimmed_start_ai": 4657,
+   "kept": 6332,
+   "removed_chars_human": 30,
+   "texts_with_removed_chars_human": 17,
+   "skip_no_sentence_cut": 183,
+   "mean_abs_len_gap": 11.37
+  }
+ },
+ "meta_examples": {
+  "ai": [
+   "Nguyên liệu:",
+   "Hướng dẫn:",
+   "Mẹo:",
+   "Lưu ý quan trọng:",
+   "Câu hỏi thường gặp:",
+   "Tiêu đề:",
+   "Những điểm chính:",
+   "Nguồn: Nguồn:",
+   "Những hạn chế của Android:",
+   "Hạn chế của iOS:",
+   "Nguồn: Báo Giao Thông",
+   "Tóm tắt:",
+   "Nguồn: Tin đồn và rò rỉ đáng tin cậy từ chuỗi cung ứng và ngành công nghiệp phân tích.",
+   "Lưu ý cho biên tập viên:",
+   "Chi tiết bổ sung:",
+   "Nguồn: The Washington Post (phỏng vấn với con gái, con trai và hồ sơ dịch vụ)",
+   "Chi tiết:",
+   "Những điểm nổi bật:",
+   "Nguồn: https://vietnamnet.vn/tai-xe-santa-fe-gay-tai-nan-lien-hoan-o-ha-noi-bi-khoi-to/956666.html",
+   "Tin liên quan:",
+   "Nguồn: Báo Thanh Niên:",
+   "Tóm tắt nội dung:",
+   "Từ khóa:",
+   "Mô tả chi tiết:",
+   "Giải thích từng bước:",
+   "Tiêu đề:",
+   "Bài viết:",
+   "Nguồn: Báo Sân Khấu & Điện ảnh",
+   "Ghi chú:",
+   "Tóm tắt:"
+  ],
+  "human": [
+   "Bài viết này ủng hộ việc Quang Hải quyết định xuất ngoại sang Pháp và cho rằng Quang Hải có thể rút kinh nghiệm để không rơi vào hoàn cảnh tương tự như trường h"
+  ]
+ },
+ "n_pairs": {
+  "tr": 38337,
+  "va": 4831,
+  "te": 6332
+ }
+}

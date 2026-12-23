@@ -1,0 +1,5 @@
+# Dữ liệu trung gian lớn (để trên Drive)
+stylometry/results/data/
+
+# Jupyter
+.ipynb_checkpoints/
