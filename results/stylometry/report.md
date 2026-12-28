@@ -1,7 +1,7 @@
 # Báo cáo: Kiểm định dataset và văn phong người / AI (stylometry)
 
 Dataset: [`trieunh/vietnamese.human.ai.news.sets`](https://huggingface.co/datasets/trieunh/vietnamese.human.ai.news.sets) (tin tức tiếng Việt, người viết so với AI viết tiếp từ cùng một đoạn mở đầu).
-Notebook: [`../notebooks/data_validation.ipynb`](../notebooks/data_validation.ipynb) → [`../notebooks/style_profile.ipynb`](../notebooks/style_profile.ipynb), chạy trên Kaggle (CPU).
+Notebook: [`../../notebooks/corpus/data_validation.ipynb`](../../notebooks/corpus/data_validation.ipynb) → [`../../notebooks/stylometry/style_profile.ipynb`](../../notebooks/stylometry/style_profile.ipynb), chạy trên Kaggle (CPU).
 Phạm vi: **chỉ kiểm định dữ liệu và mô tả văn phong**, chưa xây dựng bộ phát hiện.
 
 ---
@@ -55,7 +55,7 @@ Mỗi dòng gồm `text` (bài báo đầy đủ của người), `user_prompt` 
 | Chung | seed | 42 |
 | Môi trường | Kaggle | Python 3.13.18, numpy 2.1.3, pandas 2.3.3, scikit-learn 1.6.1 |
 
-Toàn bộ tham số nằm trong [`01_data_validation/report_dataset_validation.md`](01_data_validation/report_dataset_validation.md) và [`02_style_profile/report_style_profile.md`](02_style_profile/report_style_profile.md).
+Toàn bộ tham số nằm trong [`../corpus/data_validation/report_dataset_validation.md`](../corpus/data_validation/report_dataset_validation.md) và [`style_profile/report_style_profile.md`](style_profile/report_style_profile.md).
 
 ---
 
@@ -204,7 +204,7 @@ Tính trên 49.500 cặp đã chuẩn hóa: Sailor2 so với người lấy từ
 
 **36%** đặc trưng có \|d_Sailor2\| > 0,2 **đổi chiều** ở Gemma. Không có đặc trưng đơn lẻ nào tách người và AI thật rõ (phần lớn \|d\| < 0,8). Khác biệt văn phong là tổng của nhiều tín hiệu nhỏ.
 
-![Effect size](02_style_profile/figures/effect_size_sailor_vs_gemma.png)
+![Effect size](style_profile/figures/effect_size_sailor_vs_gemma.png)
 
 ### 3.2 Đặc điểm chung của AI (cùng chiều ở cả hai mô hình, \|d\| ≥ 0,3)
 
@@ -224,7 +224,7 @@ Cụm từ đặc trưng (weighted log-odds, \|z\| > 3 ở cả hai mô hình):
 
 Diễn giải: AI viết theo lối **danh từ hóa và nhấn mạnh trừu tượng** ("sự", "việc", "tầm quan trọng của việc", "đáng kể", "mạnh mẽ"), câu dài hơn (ít câu hơn trên 100 âm tiết). Người viết theo lối **tường thuật cụ thể và khẩu ngữ hơn**: nhiều từ nối như "thì", "nhưng", "vì", "hay", động từ "nói", "đi", nhiều số liệu và chi tiết cụ thể.
 
-![Cụm từ đặc trưng](02_style_profile/figures/distinctive_ngrams.png)
+![Cụm từ đặc trưng](style_profile/figures/distinctive_ngrams.png)
 
 ### 3.3 Đặc điểm đổi chiều giữa hai mô hình (không phải dấu hiệu AI phổ quát)
 
@@ -239,7 +239,7 @@ Diễn giải: AI viết theo lối **danh từ hóa và nhấn mạnh trừu t�
 
 Sailor2 dùng từ **đa dạng hơn** người. Gemma thì **lặp từ và cụm từ nhiều hơn** người: lặp cụm 3 âm tiết d = +0,80, lặp cụm 4 âm tiết d = +0,68. Vì vậy "độ đa dạng từ vựng" không phải dấu hiệu chung của văn AI, mà là đặc điểm riêng của từng mô hình.
 
-![Phân phối đặc trưng](02_style_profile/figures/feature_distributions.png)
+![Phân phối đặc trưng](style_profile/figures/feature_distributions.png)
 
 ### 3.4 Đặc điểm riêng
 
@@ -296,22 +296,25 @@ Cả hai mô hình AI dùng **nhiều tính từ và giới từ hơn**, **ít p
 
 ```
 results/
-├── report.md                            ← báo cáo này
-├── 01_data_validation/
-│   ├── report_dataset_validation.md     bảng tham số + kết quả kiểm định (dán vào báo cáo)
-│   ├── report_dataset_validation.csv    cùng nội dung, mở bằng Excel
-│   └── dataset_config.json              cấu hình, thống kê tạo cặp, mẫu dòng meta bị xóa
-├── 02_style_profile/
-│   ├── report_style_profile.md / .csv   bảng tham số + kết quả văn phong
-│   ├── style_profile.md                 tóm tắt văn phong tự sinh
-│   ├── style_profile.csv                hồ sơ văn phong từng đặc trưng (có diễn giải)
-│   ├── feature_stats.csv                trung bình, Cohen's d, KS của 98 đặc trưng
-│   ├── pos_profile.csv                  tỉ lệ từ loại
-│   ├── distinctive_ngrams.csv           z log-odds của toàn bộ ~259 nghìn n-gram
-│   └── figures/                         3 biểu đồ dùng trong báo cáo
-└── data/                                dữ liệu trung gian (đầu vào cho bước sau, có thể tạo lại)
-    ├── pairs.parquet                    49.500 cặp đã chuẩn hóa (pair_id, label, text, prompt)
-    └── features.parquet                 98 đặc trưng của từng văn bản
+├── corpus/
+│   └── data_validation/
+│       ├── report_dataset_validation.md     bảng tham số + kết quả kiểm định (dán vào báo cáo)
+│       ├── report_dataset_validation.csv    cùng nội dung, mở bằng Excel
+│       └── dataset_config.json              cấu hình, thống kê tạo cặp, mẫu dòng meta bị xóa
+└── stylometry/
+    ├── report.md                            ← báo cáo này
+    └── style_profile/
+        ├── report_style_profile.md / .csv   bảng tham số + kết quả văn phong
+        ├── style_profile.md                 tóm tắt văn phong tự sinh
+        ├── style_profile.csv                hồ sơ văn phong từng đặc trưng (có diễn giải)
+        ├── feature_stats.csv                trung bình, Cohen's d, KS của 98 đặc trưng
+        ├── pos_profile.csv                  tỉ lệ từ loại
+        ├── distinctive_ngrams.csv           z log-odds của toàn bộ ~259 nghìn n-gram
+        └── figures/                         3 biểu đồ dùng trong báo cáo
+
+stylometry/results/data/                                dữ liệu trung gian (đầu vào cho bước sau, có thể tạo lại)
+├── pairs.parquet                    49.500 cặp đã chuẩn hóa (pair_id, label, text, prompt)
+└── features.parquet                 98 đặc trưng của từng văn bản
 ```
 
-**Tái lập:** chạy `../notebooks/data_validation.ipynb` (Kaggle, CPU, *Internet: On*). Sau đó chạy `../notebooks/style_profile.ipynb` với output của notebook đầu làm input. Dữ liệu gốc không được lưu ở đây vì tải lại được từ Hugging Face.
+**Tái lập:** chạy `../../notebooks/corpus/data_validation.ipynb` (Kaggle, CPU, *Internet: On*). Sau đó chạy `../../notebooks/stylometry/style_profile.ipynb` với output của notebook đầu làm input. Dữ liệu gốc không được lưu ở đây vì tải lại được từ Hugging Face.

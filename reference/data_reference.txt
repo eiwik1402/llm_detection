@@ -1,0 +1,5 @@
+Báo chí:
+https://huggingface.co/datasets/trieunh/vietnamese.human.ai.news.sets
+
+Vũ Trọng Phụng (out of domain):
+https://huggingface.co/datasets/trieunh/Vietnamese_literature_VuTrongPhung
